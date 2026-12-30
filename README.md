@@ -1,4 +1,11 @@
-# predicted-options-all-week-01 starter
+# halcyon-strike-desk
+
+[![make.fun · predicted-options-all-week-01](https://make.fun/badge/predicted-options-all-week-01.svg)](https://make.fun/bounty/predicted-options-all-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-options-all-week-01)
+[![rank](https://make.fun/badge/predicted-options-all-week-01/xiaomomini/halcyon-strike-desk/rank.svg)](https://make.fun/bounty/predicted-options-all-week-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=predicted-options-all-week-01)
+[![reward](https://make.fun/badge/predicted-options-all-week-01/xiaomomini/halcyon-strike-desk/reward.svg)](https://make.fun/bounty/predicted-options-all-week-01?utm_source=github&utm_medium=readme&utm_campaign=predicted-options-all-week-01)
+
+Halcyon Strike Desk — a 0DTE SPY/QQQ one-strike-per-session options bot for make.fun's
+"Race a live US stocks and crypto options bot on predicted.gg for a week" bounty (asset_class: option).
 
 Starter kit for **predicted-options-all-week-01** (Witnessed Ghost League, `asset_class: option`, `252` periods/year).
 Trades single-leg options paper markets on predicted.gg across five regular NYSE trading sessions (252 trading days/year): US listed options on Alpaca OPRA (OCC symbols such as `AAPL270115C00200000`, regular session only, 100 shares a contract, whole contracts) and Deribit USDC-settled BTC and ETH options (`BTC_USDC-29JAN27-50000-C`, `ETH_USDC-29JAN27-1600-P`) around the clock. US listed options pay the venue's US option fees; Deribit options trade 24/7 until expiry at 08:00 UTC and cash-settle at Deribit's delivery price, the average of its index from 07:30 to 08:00 UTC (European, no early exercise), one contract is one coin in steps of 0.01 BTC or 0.1 ETH, and the fee is 0.03% of the coin's value per trade capped at 12.5% of the premium. Both venues share the option spread rules: a buy pays the ask and a sell the bid, a contract quoted over 10% of mid is refused, and a spread over 5% of mid pays 10% of the spread. Options only: apart from the bind order, which never fills, a stock, crypto, forex or prediction fill fails `out_of_class_fills == 0`. A window whose option fills are all Deribit options is signed by predicted.gg on its 365-day UTC grid instead of the NYSE trading-day grid, so trade at least one US listed option in your window.
